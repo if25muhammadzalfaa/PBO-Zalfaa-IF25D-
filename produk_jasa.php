@@ -1,13 +1,20 @@
 <?php
 
-require('./Jasa.php');
+require_once('./Jasa.php');
+require_once('./VirtualAccount.php');
+require_once('./Qris.php');
 
 use Pbo\Marketplace\Jasa;
+use Pbo\Marketplace\VirtualAccount;
+use Pbo\Marketplace\Qris;
 
 //  objek
 $produk = new Jasa();
 
-$produk->setKode('P0001')->setNama('Laptop')->setHarga(10000000)->setStok(5);
+$produk->setKode('P0001')
+        ->setNama('Laptop')
+        ->setHarga(10000000)
+        ->setStok(5);
 
 //hasil
 echo"produk: " .$produk->getNama();
@@ -21,4 +28,7 @@ echo"<br>";
 echo"<br>";
 echo"Total Harga setelah pajak: Rp." .$produk->total();
 echo"<br>";
-echo "Metode Pembayaran: ". $produk->payment('transfer');
+echo "Metode Pembayaran: ". $produk->payment(new VirtualAccount());
+echo"<br>";
+echo "Metode Pembayaran: ". $produk->payment(new Qris());
+echo"<br>";

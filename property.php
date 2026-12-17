@@ -12,11 +12,11 @@ trait produk {
     
     // constant
     public const PAJAK = 0.11;
-
+    
     public function __construct () {
-
-    }
-
+        
+        }
+        
     // setter 
     public function setKode($kode) {
         $this->kode = $kode;
@@ -36,12 +36,8 @@ trait produk {
     }
     
     public function setStok($stok) {
-        if($stok <= 0) {
-            echo "stok tidak boleh 0";
-            exit();
-    }
-    $this->stok = $stok;
-    return $this; 
+        $this->stok = $stok;
+        return $this;
     }
 
     // getter
