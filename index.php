@@ -5,9 +5,12 @@ require('./property.php');
 use Pbo\Marketplace\produk;
 
 //  objek
-$produk = new produk();
+// $produk = new produk();
 
-$produk->setKode('P0001')->setNama('Laptop')->setHarga(10000000)->setStok(5);
+$produk->setKode('P0001')
+        ->setNama('Laptop')
+        ->setHarga(10000000)
+        ->setStok(5);
 
 //hasil
 echo"produk: " .$produk->getNama();
